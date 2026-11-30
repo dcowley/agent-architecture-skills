@@ -1,0 +1,11 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "architecture",
+    "version": "0.1.0-pre",
+    "description": "System architecture skills for AI agents.",
+    "author": {
+        "name": "Dean Cowley",
+        "email": "dean.w.cowley@gmail.com"
+    },
+    "repository": "https://github.com/dcowley/agent-architecture-skills"
+}

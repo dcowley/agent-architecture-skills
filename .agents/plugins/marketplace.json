@@ -1,0 +1,21 @@
+{
+    "name": "agent-architecture-skills",
+    "owner": {
+        "name": "Dean Cowley",
+        "url": "https://github.com/dcowley/agent-architecture-skills"
+    },
+    "description": "System architecture skills for AI agents.",
+    "plugins": [
+        {
+            "name": "architecture",
+            "source": "./architecture",
+            "description": "System architecture skills for AI agents.",
+            "category": "engineering",
+            "keywords": [
+                "engineering",
+                "architecture",
+                "skills"
+            ]
+        }
+    ]
+}

@@ -1,1 +1,4 @@
 *.drawio.bkp
+*.pyc
+
+__pycache__/

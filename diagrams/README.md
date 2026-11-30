@@ -8,16 +8,14 @@ System architecture diagramming and visual modeling skills for AI agents.
 
 ## Requirements
 
-- **Python 3.9+**: Standard library only; used by bundled diagram validation scripts.
-- **draw.io** *(optional)*: Desktop app or CLI tool for headless image export and rendering:
-  ```bash
-  draw.io -x -f png -o output.png diagram.drawio
-  ```
+- **Python 3.9+**: Standard library only; used by the bundled validation and export scripts.
+- **draw.io desktop** *(optional)*: Used by `scripts/export_png.py` to render a PNG for the visual check. Set `DRAWIO_CLI` if the executable isn't on `PATH` or in the default install location.
 
 ## Skill Structure
 
-Each diagram skill is organized following progressive disclosure:
+Each diagram skill follows the [Agent Skills](https://agentskills.io/specification) layout and loads detail progressively:
 
-* `SKILL.md`: Core instructions, geometry constraints, styling rules, and layout workflows.
+* `SKILL.md`: Workflow, core sizes and spacing, gotchas, and script usage.
+* `references/`: Detailed rules that the workflow loads at the step that needs them (layout, connectors, notes and title, styles).
 * `assets/`: Validated diagram templates (e.g. `template.drawio`).
-* `scripts/`: Self-contained verification scripts (e.g. `validate_drawio.py`).
+* `scripts/`: Self-contained scripts (`validate_drawio.py`, `export_png.py`).

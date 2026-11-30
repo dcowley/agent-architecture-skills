@@ -34,7 +34,7 @@ TITLE_GAP = 20
 EPS = 0.5
 NODE_SIZES = {"action": (120, 60), "decision": (60, 60), "terminal": (120, 40)}
 NOTE_WIDTH = 200
-NOTE_HEIGHTS = (60, 80, 100)
+NOTE_HEIGHTS = (60,)
 DECISION_MAX_LINES = 3
 
 # Label alignment by direction of the first segment leaving the source.
@@ -351,10 +351,10 @@ def validate_model(cells: list, model: ET.Element, rep: Report) -> None:
         (c for c in layers if c.id == "layer_notes" or "notes" in (c.value or "").lower()), None
     )
     for layer in layers:
-        if layer.vertex or layer.style:
+        if layer.vertex:
             rep.warn(
                 "layer-vertex", layer.id,
-                f"Layer '{layer.id}' has vertex=\"1\" or a style. Layers must be plain "
+                f"Layer '{layer.id}' has vertex=\"1\". Layers must be plain "
                 f"<mxCell id=\"...\" value=\"...\" parent=\"0\" />; otherwise draw.io renders the value as a stray label.",
             )
     if notes_layer is None:
@@ -529,6 +529,22 @@ def validate_model(cells: list, model: ET.Element, rep: Report) -> None:
             if a.lane == b.lane and dx < -EPS and abs(a.rect.cx - b.rect.cx) > EPS:
                 rep.warn("column-drift", a.id, f"Nodes '{a.id}' and '{b.id}' share a column but their centre lines differ ({fmt(a.rect.cx)} vs {fmt(b.rect.cx)}).")
 
+    # ---- column gaps: neighbouring column envelopes in a lane are exactly 60px apart
+    for lane in lanes:
+        columns: dict = {}
+        for n in nodes:
+            if n.lane == lane.id:
+                columns.setdefault(n.rect.cx, []).append(n)
+        envelopes = sorted(
+            (cx - w / 2, cx + w / 2)
+            for cx, members in columns.items()
+            for w in [120 if any(m.kind != "decision" for m in members) else 60]
+        )
+        for (l1, r1), (l2, r2) in zip(envelopes, envelopes[1:]):
+            gap = l2 - r1
+            if gap > GAP + EPS:
+                rep.warn("column-gap", lane.id, f"Column envelopes at x={fmt(l1)}-{fmt(r1)} and x={fmt(l2)}-{fmt(r2)} in lane '{lane.id}' are {fmt(gap)}px apart; neighbouring columns sit {GAP}px apart unless another rule forces a larger gap. Keep the layout compact.")
+
     # ---- title block and text blocks
     pool_rect = pools[0].rect if pools and pools[0].rect else None
     title = next((t for t in texts if "<h1" in t.value.lower() or "title" in t.id.lower()), None)
@@ -536,8 +552,8 @@ def validate_model(cells: list, model: ET.Element, rep: Report) -> None:
         rep.warn("title", None, "No title block (text;html=1 cell with an <h1>) found above the pool.")
     elif pool_rect is not None:
         tr = title.rect
-        if abs(tr.x - pool_rect.x) > EPS or abs(tr.w - pool_rect.w) > EPS:
-            rep.warn("title", title.id, f"Title block should match the pool's x and width (x={fmt(pool_rect.x)}, width={fmt(pool_rect.w)}); found x={fmt(tr.x)}, width={fmt(tr.w)}.")
+        if abs(tr.x - pool_rect.x) > EPS:
+            rep.warn("title", title.id, f"Title block should be left-aligned with the pool (x={fmt(pool_rect.x)}); found x={fmt(tr.x)}.")
         if abs((pool_rect.y - tr.b) - TITLE_GAP) > EPS:
             rep.warn("title", title.id, f"Title block bottom should be {TITLE_GAP}px above the pool top; gap is {fmt(pool_rect.y - tr.b)}px.")
     for t in texts:
@@ -622,11 +638,6 @@ def validate_model(cells: list, model: ET.Element, rep: Report) -> None:
             d = r.x - x if x <= r.x else x - r.r if x >= r.r else None
             if d is not None and d < GAP - EPS:
                 rep.warn("routing-offset", rt.edge.id, f"Routing line at x={fmt(x)} runs {fmt(d)}px beside node '{n.id}'; keep routing lines {GAP}px from nodes.")
-        for l in lanes:
-            if l.rect.x < x < l.rect.r:
-                d = min(x - l.rect.x, l.rect.r - x)
-                if d < GAP - EPS:
-                    rep.warn("routing-offset", rt.edge.id, f"Routing line at x={fmt(x)} is {fmt(d)}px from the edge of lane '{l.id}'; keep {GAP}px (widen the lane by {GAP}px per routing line).")
     for i, (ra, a1, a2) in enumerate(interior):
         for rb, b1, b2 in interior[i + 1:]:
             if ra.edge is rb.edge:
@@ -660,9 +671,8 @@ def validate_model(cells: list, model: ET.Element, rep: Report) -> None:
                     later = max((h, v), key=lambda s: s[2].edge.order)
                     at = f"({fmt(x)},{fmt(y)})"
                     if later[2].edge.style.get("jumpStyle", "none") == "none":
-                        rep.warn("crossing", h[2].edge.id, f"Crosses '{v[2].edge.id}' at {at} without a jump. Set jumpStyle=arc on '{h[2].edge.id}' (horizontal segment) and place it after '{v[2].edge.id}' in the XML.")
-                    elif later is v:
-                        rep.warn("crossing", v[2].edge.id, f"The jump at {at} is drawn on the vertical segment of '{v[2].edge.id}'. Horizontal lines jump: move '{h[2].edge.id}' after '{v[2].edge.id}' in the XML and give it jumpStyle=arc.")
+                        earlier = v if later is h else h
+                        rep.warn("crossing", later[2].edge.id, f"Crosses '{earlier[2].edge.id}' at {at} without a jump. draw.io draws the arc on the later connector in the XML, so set jumpStyle=arc on '{later[2].edge.id}'. Minimise crossings.")
 
     # ---- labels
     labels: list = []
@@ -700,18 +710,6 @@ def validate_model(cells: list, model: ET.Element, rep: Report) -> None:
         for e2, lr2 in labels[i + 1:]:
             if lr.overlaps(lr2):
                 rep.warn("label-collision", e.id, f"Label '{e.value}' likely overlaps the label of '{e2.id}'.")
-
-    # ---- entry sides: one connector per side while another side is free
-    used: dict = {}
-    incoming: dict = {}
-    for rt in routes:
-        used.setdefault(rt.edge.source, set()).add(rt.exit_side)
-        used.setdefault(rt.edge.target, set()).add(rt.entry_side)
-        incoming.setdefault((rt.edge.target, rt.entry_side), []).append(rt.edge.id)
-    for (tid, side), ids in incoming.items():
-        free = sorted({"top", "left", "right"} - used.get(tid, set()))
-        if side and len(ids) > 1 and free:
-            rep.warn("entry-side", tid, f"Connectors {', '.join(ids)} share the {side} entry while the {' and '.join(free)} side{'s are' if len(free) > 1 else ' is'} free. Enter each from the side facing its source.")
 
     # ---- decisions and terminals
     out_count: dict = {}
@@ -764,13 +762,11 @@ def validate_model(cells: list, model: ET.Element, rep: Report) -> None:
         if notes_layer is not None and note.parent != notes_layer.id:
             rep.error("note-layer", note.id, f"Note must be parented to the Notes layer '{notes_layer.id}'.")
         if r.w != NOTE_WIDTH or r.h not in NOTE_HEIGHTS:
-            rep.error("note-size", note.id, f"Note must be 200x60, 200x80 or 200x100 (found {fmt(r.w)}x{fmt(r.h)}).")
+            rep.error("note-size", note.id, f"Note must be 200x60 (found {fmt(r.w)}x{fmt(r.h)}). Never resize a note; shorten the text.")
         lines = text_line_count(note.value, r.w - 6, num(note.style.get("fontSize"), 12), note.style.get("html") == "1")
         cap = int((r.h - 12) // (num(note.style.get("fontSize"), 12) * LINE_FACTOR))
         if lines > cap:
-            bigger = next((h for h in NOTE_HEIGHTS if h > r.h), None)
-            fix = f"use 200x{bigger}" if bigger else "split it into stacked notes"
-            rep.warn("text-fit", note.id, f"Note text wraps to ~{lines} lines but fits {cap}; {fix} or shorten it.")
+            rep.warn("text-fit", note.id, f"Note text wraps to ~{lines} lines but fits {cap}; shorten it.")
 
         targets = attached.get(note.id, set())
         if not targets:

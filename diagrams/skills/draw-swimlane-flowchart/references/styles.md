@@ -11,13 +11,13 @@ Copy these style strings exactly. The validator identifies shapes by their style
 | Start terminal | `rounded=1;arcSize=50;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=8;spacing=2;whiteSpace=wrap;html=1;` | 120 × 40 |
 | End (success) | `rounded=1;arcSize=50;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=8;spacing=2;whiteSpace=wrap;html=1;` | 120 × 40 |
 | End (failure) | `rounded=1;arcSize=50;fillColor=#f8cecc;strokeColor=#b85450;fontSize=8;spacing=2;whiteSpace=wrap;html=1;` | 120 × 40 |
-| Note | `shape=note;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=8;whiteSpace=wrap;html=1;` | 200 × 60, 80 or 100 |
+| Note | `shape=note;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=8;whiteSpace=wrap;html=1;` | 200 × 60 |
 | Note connector | `endArrow=none;dashed=1;strokeColor=#d6b656;` | none |
 | Flow connector | `edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;endArrow=block;endFill=1;strokeColor=#666666;` plus exit and entry points | none |
 | Connector label | `labelBackgroundColor=none;fontSize=8;spacing=4;align=…;verticalAlign=…;` | none |
-| Lane | `swimlane;startSize=30;fontSize=11;strokeColor=#666666;fillColor=#ffffff;html=1;whiteSpace=wrap;` | computed × pool height |
+| Lane | `swimlane;startSize=30;fontSize=11;strokeColor=#666666;fillColor=#ffffff;html=1;whiteSpace=wrap;` | fits its columns + 60 margins × pool height |
 | Pool | `swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=0;horizontal=0;horizontalStack=1;strokeColor=#666666;fillColor=none;` | Σ lane widths × lane height |
-| Title / legend | `text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;` | pool width × computed height |
+| Title block | `text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;` | wide and tall enough for its text (usually the pool width) |
 
 Don't use circles, dots or pills in place of these shapes, and don't use containers or groups.
 

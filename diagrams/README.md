@@ -16,6 +16,6 @@ System architecture diagramming and visual modeling skills for AI agents.
 Each diagram skill follows the [Agent Skills](https://agentskills.io/specification) layout and loads detail progressively:
 
 * `SKILL.md`: Workflow, core sizes and spacing, gotchas, and script usage.
-* `references/`: Detailed rules that the workflow loads at the step that needs them (layout, connectors, notes and title, styles).
+* `references/styles.md`: Copyable style strings and XML snippets for layers, nodes, connectors and notes.
 * `assets/`: Validated diagram templates (e.g. `template.drawio`).
 * `scripts/`: Self-contained scripts (`validate_drawio.py`, `export_png.py`).

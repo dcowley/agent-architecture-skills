@@ -4,7 +4,7 @@ A collection of modular agent skills for system architecture.
 
 ## Plugins
 
-* **[`architecture`](architecture/plugin.json)**: System architecture skills for AI agents.
+* **[`diagrams`](diagrams/README.md)**: System architecture diagramming and visual modeling skills for AI agents.
 
 Each plugin defines its metadata via `plugin.json` following the Agent Plugin specification. Skills live in `<plugin>/skills/<skill-name>/SKILL.md`.
 
@@ -23,7 +23,8 @@ Each plugin defines its metadata via `plugin.json` following the Agent Plugin sp
 │       └── marketplace.json        # Agents marketplace catalog
 ├── .claude-plugin/
 │   └── marketplace.json            # Symlink to shared catalog
-└── architecture/
-    ├── plugin.json                 # Architecture plugin manifest
-    └── skills/                     # Architecture skills
+└── diagrams/
+    ├── README.md                   # Diagrams overview, requirements, and skills
+    ├── plugin.json                 # Diagrams plugin manifest
+    └── skills/                     # Diagram skills
 ```

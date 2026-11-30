@@ -1,8 +1,8 @@
 {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-    "name": "architecture",
+    "name": "diagrams",
     "version": "0.1.0-pre",
-    "description": "System architecture skills for AI agents.",
+    "description": "System architecture diagramming and visual modeling skills for AI agents.",
     "author": {
         "name": "Dean Cowley",
         "email": "dean.w.cowley@gmail.com"

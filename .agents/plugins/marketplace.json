@@ -7,13 +7,15 @@
     "description": "System architecture skills for AI agents.",
     "plugins": [
         {
-            "name": "architecture",
-            "source": "./architecture",
-            "description": "System architecture skills for AI agents.",
+            "name": "diagrams",
+            "source": "./diagrams",
+            "description": "System architecture diagramming and visual modeling skills for AI agents.",
             "category": "engineering",
             "keywords": [
                 "engineering",
                 "architecture",
+                "diagrams",
+                "drawio",
                 "skills"
             ]
         }

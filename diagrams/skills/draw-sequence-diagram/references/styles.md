@@ -2,6 +2,23 @@
 
 Copyable `mxCell` snippets. Replace the colour placeholders (`FILL`, `STROKE`, …) and `{…}` with values. All cells use `parent="1"` unless noted. Escape `<`, `>`, `&`, `"` in `value`/`style` (`&lt;`, `&gt;`, `&amp;`, `&quot;`).
 
+## Document
+
+Page view is off (`page="0"`). Put every cell below inside `<root>` after cells `0` and `1`.
+
+```xml
+<mxfile>
+  <diagram id="seq" name="Sequence">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+```
+
 ## Lifeline (header 160×60 at y=10)
 
 ```xml

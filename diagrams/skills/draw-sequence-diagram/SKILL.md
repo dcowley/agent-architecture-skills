@@ -19,6 +19,7 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 
 - Grid 10px (`gridSteps=4`, so a major line every 40px, called a **block**). A **grid** means 10px.
 - Font Helvetica 12pt. Stroke width 1pt.
+- Page view off: `mxGraphModel` has `page="0"` (see the document snippet in references).
 - **Lifeline centre**: the x coordinate of the dashed vertical line, which is the header's `x` + 80. Place centres on major grid lines.
 - **Activation box**: the thin rectangle on a lifeline while it executes.
 - **Connector point**: where a message touches an activation box or lifeline.
@@ -29,6 +30,7 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 ## Participants
 
 - Header 160×60 at y=10, `size=60`, `lifelineDashed=1`, `lifelineMirror=0` (no footer).
+- The first shape below the headers (banner, frame, note or message) starts 20px below them, at y=90. For a message, the label above the line counts as part of the shape, so the first message line is at y=110.
 - Order left to right by first interaction: external trigger first, then the entry code, then collaborating components.
 - Default centre spacing 320px (a 4-block gap between 160px headers). Increase in whole blocks when notes or long labels need room.
 - Label an external trigger that only initiates the flow with a stereotype (`«external»`). It has no activation boxes, and messages attach to its lifeline. A remote system that receives calls and responds is a normal participant, without the stereotype, and has activation boxes.
@@ -71,7 +73,7 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 ## Phase banners
 
 - 40px high, spanning from 2 grids left of the first lifeline centre to 2 grids right of the last.
-- 4 grids of space above and below, except the first banner, which sits 20px below the headers.
+- 4 grids of space above and below, except a banner placed first, which follows the first-shape rule (see Participants).
 
 ## Frames (`alt` and `opt`)
 
@@ -88,6 +90,7 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 ## Verification checklist
 
 - [ ] XML parses and all ids are unique.
+- [ ] `mxGraphModel` has `page="0"`.
 - [ ] Lifeline centres on major grid lines, at the intended spacing.
 - [ ] All lifelines have the same height and end 2 grids below the lowest shape.
 - [ ] Every message y is a multiple of 10 and at least 40px from the next.
@@ -97,6 +100,7 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 - [ ] Self-messages follow the parent-to-nested rule.
 - [ ] Frame spacing, extent, guard and operand rules hold.
 - [ ] No note hides content.
+- [ ] The first shape starts at y=90, or the first message line at y=110, so nothing overlaps the headers.
 - [ ] Banners are aligned and spaced.
 - [ ] Font and stroke width are as specified.
 - [ ] A fresh render looks right.

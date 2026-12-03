@@ -32,7 +32,7 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 - Order left to right by first interaction: external trigger first, then the entry code, then collaborating components.
 - Default centre spacing 320px (a 4-block gap between 160px headers). Increase in whole blocks when notes or long labels need room.
 - Label an external trigger that only initiates the flow with a stereotype (`«external»`). It has no activation boxes, and messages attach to its lifeline. A remote system that receives calls and responds is a normal participant, without the stereotype, and has activation boxes.
-- All lifelines share the same height, reaching 40px below the last element.
+- All lifelines share the same height. Each lifeline ends exactly 2 grids below the lowest shape in the diagram (activation box, note, frame, banner or message), whichever lifeline that shape is on: height = lowest bottom + 20 − header `y`.
 
 ## Activation boxes
 
@@ -89,6 +89,7 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 
 - [ ] XML parses and all ids are unique.
 - [ ] Lifeline centres on major grid lines, at the intended spacing.
+- [ ] All lifelines have the same height and end 2 grids below the lowest shape.
 - [ ] Every message y is a multiple of 10 and at least 40px from the next.
 - [ ] Line and arrow style match the message kind.
 - [ ] Activation top equals the first connector y. Bottom is 2 grids below the last contained or spanned shape.

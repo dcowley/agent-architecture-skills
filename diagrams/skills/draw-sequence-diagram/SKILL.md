@@ -31,7 +31,7 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 - Header 160×60 at y=10, `size=60`, `lifelineDashed=1`, `lifelineMirror=0` (no footer).
 - Order left to right by first interaction: external trigger first, then the entry code, then collaborating components.
 - Default centre spacing 320px (a 4-block gap between 160px headers). Increase in whole blocks when notes or long labels need room.
-- Label an external or system participant with a stereotype (`«external»`). It has no activation boxes, and messages attach to its lifeline.
+- Label an external trigger that only initiates the flow (e.g. the OS) with a stereotype (`«external»`). It has no activation boxes, and messages attach to its lifeline. A remote system that receives calls and responds (e.g. servers) is a normal participant, without the stereotype, and has activation boxes.
 - All lifelines share the same height, reaching 40px below the last element.
 
 ## Activation boxes
@@ -39,8 +39,8 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 - Width 10px. First box x = centre − 5. A nested box on the same lifeline is x + 5 from its parent.
 - **Top**: exactly at the y of the first incoming connector.
 - **Bottom**: 1 grid below the last shape it contains or spans: connector, nested box, frame or note. Same rule for return messages. A box with a single connector is 10px high.
-- The extent follows behaviour. Do not extend a box across an asynchronous wait; the later callback is a new box.
-- A box that starts before a frame and continues after it spans every operand and ends 1 grid below the frame.
+- The extent follows behaviour. Do not extend a box across an asynchronous wait: it ends 1 grid below the message that starts the wait, and the async return starts a new box on the receiving lifeline.
+- A box that starts before a frame and continues after it spans every operand and ends 1 grid below the frame. This applies only to boxes that start before the frame.
 - A box whose execution finishes inside one operand ends inside that operand.
 - Every message connects to an activation shape where one exists, otherwise to the lifeline.
 
@@ -76,8 +76,8 @@ Rules for authoring UML sequence diagrams in native draw.io XML: structure, geom
 - `alt` for mutually exclusive alternatives (operands separated by dividers, the last guarded `[else]` or an explicit condition). `opt` for a single conditional behaviour, including error paths.
 - Frame starts 4 grids below the preceding shape. Whatever follows starts 4 grids below the frame bottom.
 - Horizontal extent: 2 grids beyond the outermost lifeline centres touched by messages inside.
-- Guards are left-aligned at the top of their operand.
-- Operand top: the first message is 80px below the operand top; a note-only operand's note is 10px below the operand top.
+- Guards are left-aligned at the top of their operand. The guard cell is 20px (2 grids) high, starts 60px (6 grids) from the frame's left edge, and ends at the frame's right edge (width = frame width − 60). Do not set `spacingLeft`.
+- Operand top: the first message is 80px below the operand top; a note-only operand's note is 20px below the operand top, leaving room for the guard.
 - Operand bottom is the lowest of: 10px below a note, 20px below the last activation box ending inside the operand, 30px below the last message. Ignore boxes that span the whole frame.
 - Frame edges and dividers are multiples of 10.
 - XML: `umlFrame` cell under parent `1`. Guards and dividers are children with frame-relative geometry. A divider's width equals the frame width. See references.

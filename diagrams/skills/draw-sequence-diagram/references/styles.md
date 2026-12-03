@@ -54,14 +54,14 @@ Shared base: `edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;f
   <mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry" />
 </mxCell>
 <!-- guard: child of the frame, frame-relative geometry -->
-<mxCell id="F1g" parent="F1" vertex="1" value="[guard]" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=70;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;">
-  <mxGeometry x="65" y="2" width="{w-59}" height="16" as="geometry" />
+<mxCell id="F1g" parent="F1" vertex="1" value="[guard]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;">
+  <mxGeometry x="60" width="{w-60}" height="20" as="geometry" />
 </mxCell>
 <!-- operand divider (alt only): width equals the frame width -->
 <mxCell id="F1d" parent="F1" vertex="1" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;fontFamily=Helvetica;strokeColor=STROKE;">
   <mxGeometry y="{divider y relative}" width="{w}" height="1" as="geometry" />
 </mxCell>
-<!-- second guard sits just below the divider, same style as the first -->
+<!-- second guard: same style and x, y = divider y (relative), height 20 -->
 ```
 
 ## Note

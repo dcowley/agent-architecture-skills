@@ -45,7 +45,7 @@ Shared base: `edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;f
 
 ### Self-message
 
-`source` is the parent box, `target` the nested box. Use `rounded=1` in place of `rounded=0`. The loop leaves the parent's right edge at y and arrives at the nested box's right edge at y+30. The nested box is 10px high, starts at y+30, x = parent x + 5.
+`source` is the parent box, `target` the nested box. Use `rounded=1` in place of `rounded=0`. The loop leaves the parent's right edge at y and arrives at the nested box's right edge at y+30. The nested box is 20px high, starts at y+30, x = parent x + 5.
 
 ## Frame (`alt` / `opt`)
 

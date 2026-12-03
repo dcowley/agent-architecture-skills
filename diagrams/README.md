@@ -6,6 +6,8 @@ System architecture diagramming and visual modeling skills for AI agents.
 
 - [`draw-swimlane-flowchart`](skills/draw-swimlane-flowchart/SKILL.md): Create, edit, and layout draw.io swimlane flowchart diagrams (`.drawio`) adhering to strict grid, geometry, spacing, and styling rules.
 
+- [`draw-sequence-diagram`](skills/draw-sequence-diagram/SKILL.md): Create, edit, and layout draw.io UML sequence diagrams (`.drawio`) with lifelines, activations, messages, `alt`/`opt` frames, notes and phase banners on a strict grid.
+
 ## Requirements
 
 - **Python 3.9+**: Standard library only; used by the bundled validation and export scripts.

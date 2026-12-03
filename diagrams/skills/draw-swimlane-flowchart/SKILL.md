@@ -4,7 +4,7 @@ description: Create, edit, lay out and review draw.io swimlane flowcharts (.draw
 compatibility: Requires Python 3.9+ (standard library only) for the bundled scripts. draw.io desktop is optional and enables the PNG visual check.
 ---
 
-# draw.io Swimlane Flowchart
+# Draw swimlane flowchart
 
 Apply these rules whenever creating, editing or re-laying out a `.drawio` swimlane flowchart.
 
